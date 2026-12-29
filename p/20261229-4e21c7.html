@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>全平台链接抓取与深度总结能力升级报告</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1f2329;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    font-size: 19px;
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 26px 20px 64px;
+  }
+  .art-header {
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .art-title {
+    margin: 0 0 14px;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: #111111;
+    letter-spacing: 0.01em;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #8c8c8c;
+  }
+  .badge {
+    color: #576b95;
+    font-weight: 500;
+  }
+  .source-link {
+    color: #576b95;
+    text-decoration: none;
+    margin-left: auto;
+  }
+  .summary-card {
+    background: #f7f8fa;
+    border-left: 4px solid #07c160;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin: 0 0 30px;
+  }
+  .summary-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #07c160;
+    margin-bottom: 10px;
+  }
+  .summary-body {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #333333;
+  }
+  .art-body p {
+    margin: 0 0 1.35em;
+    word-break: break-word;
+    color: #222222;
+  }
+  .art-h1, .art-h2 {
+    margin: 2.1em 0 0.9em;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #111111;
+    padding-left: 12px;
+    border-left: 4px solid #07c160;
+  }
+  .art-h3 {
+    margin: 1.7em 0 0.75em;
+    font-size: 19.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #1a1a1a;
+  }
+  .art-h4 {
+    margin: 1.4em 0 0.6em;
+    font-size: 18px;
+    font-weight: 700;
+    color: #444444;
+  }
+  .art-list {
+    margin: 0 0 1.4em;
+    padding-left: 1.35em;
+  }
+  .art-list li {
+    margin-bottom: 0.8em;
+    line-height: 1.86;
+    color: #222222;
+  }
+  .art-quote {
+    margin: 1.4em 0;
+    padding: 14px 16px;
+    background: #f7f7f7;
+    border-left: 3.5px solid #d0d7de;
+    border-radius: 4px;
+    color: #555555;
+    font-size: 17.5px;
+    line-height: 1.82;
+  }
+  .art-hr {
+    border: none;
+    border-top: 1px solid #eeeeee;
+    margin: 2.2em 0;
+  }
+  .art-body strong {
+    font-weight: 700;
+    color: #111111;
+  }
+  .art-body a {
+    color: #576b95;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .local-ref {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #666666;
+  }
+  .art-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #333333;
+    word-break: break-word;
+  }
+  .code-wrap {
+    margin: 1.4em 0;
+    border-radius: 8px;
+    background: #f6f8fa;
+    border: 1px solid #eceef0;
+    overflow: hidden;
+  }
+  .code-lang {
+    display: block;
+    font-size: 12px;
+    color: #888888;
+    padding: 6px 12px 0;
+    text-transform: uppercase;
+  }
+  .code-wrap pre {
+    margin: 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .code-wrap pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    word-break: normal;
+  }
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.4em 0;
+    border: 1px solid #eceef0;
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+    min-width: 420px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+    line-height: 1.6;
+  }
+  th {
+    background: #fafafa;
+    font-weight: 600;
+  }
+  .art-figure {
+    margin: 1.6em 0;
+    text-align: center;
+  }
+  .art-figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+  }
+  .art-figure figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #888888;
+  }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="art-header">
+    <h1 class="art-title">全平台链接抓取与深度总结能力升级报告</h1>
+    <div class="meta-row">
+      <span class="badge">Antigravity 深度整理</span>
+      <span>2026-12-29 23:23</span>
+      <span>约 1144 字 · 3 分钟</span>
+      
+    </div>
+  </header>
+  
+  <section class="summary-card">
+    <div class="summary-label">核心要点</div>
+    <div class="summary-body">1. 已为你的电脑打通小宇宙、B站、YouTube、X、小红书及公众号/知乎等全平台抓取能力，全部安装在独立虚拟环境中。<br><br>2. 音视频优先 1 秒直取官方逐字稿/字幕，无字幕自动降级本地 Whisper 转写。<br><br>3. 文章类自动点击阅读全文并拉齐高清配图，随后按纯白大字公众号风格一键生成永久链接。</div>
+  </section>
+  <article class="art-body">
+    <p>完全收到！大原则我记死并已经写进本机技能红线里：</p>
+<p><strong>绝不看标题、简介、评论或半截片段瞎总结。</strong> 音视频必须拿到从头到尾的完整逐字稿并通过完整性审计，文章/帖子必须展开全文并把每一张正文配图/九宫格原图逐张看完，<strong>没拿全宁可停下来如实汇报缺口，绝不糊弄你。</strong></p>
+<hr class="art-hr">
+<h3 class="art-h3">你点名的 6 大主力平台现状（刚把微博专用脚本也补齐了）</h3>
+<p>知乎、飞书那些我们不花精力折腾，全部聚焦在你高频看的这 <strong>6 个主力平台</strong>（加上本来就有的公众号和 YouTube）：</p>
+<ol class="art-list"><li><strong>X（Twitter）</strong> — 免登录直接能用（已实测 PASS）</li></ol>
+<p>自动抓 X Articles 长文、连续自回复 Thread、引用推文、全部高清原图，带视频的自动把语音完整转写出来。</p>
+<ol class="art-list"><li><strong>抖音</strong> — 免登录直接能用</li></ol>
+<p>自动解析 <code>v.douyin.com</code> 短链，图文笔记下齐全部原图，视频提取无水印流做完整语音转写。</p>
+<ol class="art-list"><li><strong>小宇宙</strong> — 强烈建议配 1 次凭证（解锁 1 秒直取官方全文）</li></ol>
+<p>免登录就能抓 Shownotes/章节/音频兜底转写；配好一次官网 <code>x-jike-refresh-token</code> 后，直接 1 秒秒拿官方完整逐字稿，脚本会自动续期。</p>
+<ol class="art-list"><li><strong>B站</strong> — 强烈建议配 1 次凭证（解锁 1 秒直取官方 AI 字幕）</li></ol>
+<p>已打通短链、多 P 合集和 WBI 签名；配好一次 <code>SESSDATA</code> 后，绝大多数视频 1 秒拉官方字幕，没字幕才降级纯音轨转写。</p>
+<ol class="art-list"><li><strong>小红书</strong> — 建议配 1 次 Cookie（防登录墙/验证码拦截）</li></ol>
+<p>支持 <code>xhslink.com</code> 短链与网页链，拿完整正文、全部原图（防漏掉图里的干货文字）及视频语音转写，遇静态拦截自动切本机 Chrome 渲染。</p>
+<ol class="art-list"><li><strong>微博</strong>（刚专门新写了独立模块 <span class="local-ref">fetch_weibo.py</span> 并接入 <span class="local-ref">fetch_any.py</span>）</li></ol>
+<p>走移动端+桌面端双接口，自动展开长微博全文、自动把<strong>被转发的原微博全文</strong>一起抓全、下齐原博和转发博的<strong>全部九宫格高清原图</strong>，带视频的同样完整转写；可选配一个微博 Cookie 防新浪访客拦截。</p>
+<hr class="art-hr">
+<h3 class="art-h3">接下来怎么配最省事？</h3>
+<p>我们分两步把这 6 个彻底调到“发任何链接都稳如老狗”：</p>
+<ol class="art-list"><li><strong>配凭证（只存你本机 <span class="local-ref">config/README.txt</span> 同目录，绝不上传）</strong></li></ol>
+<ul class="art-list"><li><strong>最优先（收益最大）</strong>：</li><li>小宇宙：电脑登 <code>xiaoyuzhoufm.com</code> → F12 → Network → 找 <code>web-api.xiaoyuzhoufm.com</code> 请求头里的 <code>x-jike-refresh-token</code></li><li>B站：电脑登 <code>bilibili.com</code> → F12 → Application → Cookies → <code>SESSDATA</code></li><li><strong>顺手防风控</strong>：小红书 Cookie、微博 Cookie（<code>SUB=...</code>）</li><li>你不用自己建文件，<strong>拿到哪个直接复制发我，我帮你写进本机对应配置文件</strong>（或者哪天你在电脑旁，我也可以帮你一步步找）。</li></ul>
+<ol class="art-list"><li><strong>拿真链接逐个过一遍实测</strong></li></ol>
+<p>哪怕现在还没配凭证，你也可以先从这 6 个平台里挑几条你最近想看的链接甩过来，咱们现场逐个真机实跑、有坑当场修，顺手就把这几条内容给你完整看完总结好！</p>
+  </article>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="大图预览">
+</div>
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+</script>
+</body>
+</html>

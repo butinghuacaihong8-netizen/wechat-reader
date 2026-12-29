@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>我的长文归档</title>
+<style>
+  body { margin:0; background:#ffffff; color:#1f2329; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 18px 60px; }
+  h1 { font-size:22px; margin:0 0 16px; }
+  .search { width:100%; padding:11px 14px; border:1px solid #e5e5e5; border-radius:8px; background:#fafafa; font-size:16px; margin-bottom:18px; box-sizing:border-box; }
+  .card { display:block; text-decoration:none; color:inherit; border-bottom:1px solid #f0f0f0; padding:16px 2px; }
+  .card-meta { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#8c8c8c; margin-bottom:8px; }
+  .badge { color:#576b95; font-weight:500; }
+  .card-title { font-size:18px; font-weight:700; line-height:1.45; margin-bottom:6px; color:#111; }
+  .card-sum { font-size:14.5px; color:#666; line-height:1.65; }
+  .empty { text-align:center; color:#888; padding:48px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>我的长文归档</h1>
+  <input class="search" id="q" placeholder="搜索文章标题或来源..." oninput="filterCards()">
+  <div id="list"><a class="card" href="p/20261229-4e21c7.html" data-source="Antigravity 深度整理" data-title="全平台链接抓取与深度总结能力升级报告">
+              <div class="card-meta">
+                <span class="badge">Antigravity 深度整理</span>
+                <span>2026-12-29 23:23 · 1144字</span>
+              </div>
+              <div class="card-title">全平台链接抓取与深度总结能力升级报告</div>
+              <div class="card-sum">1. 已为你的电脑打通小宇宙、B站、YouTube、X、小红书及公众号/知乎等全平台抓取能力，全部安装在独立虚拟环境中。
+2. 音视频优先 1 秒直取官方逐字稿/字幕，无字幕自动降级本地 Whisper 转写。
+3. 文</div>
+            </a></div>
+</div>
+<script>
+if (window.location.search) {
+  document.querySelectorAll('a.card').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href && !href.includes('?')) a.setAttribute('href', href + window.location.search);
+  });
+}
+function filterCards() {
+  const v = document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    const hit = !v || c.dataset.title.includes(v) || c.dataset.source.toLowerCase().includes(v);
+    c.style.display = hit ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
